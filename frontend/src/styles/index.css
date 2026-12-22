@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: 217 91% 60%;
+    --accent: 217 91% 60%;
+    --background: 210 40% 98%;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    @apply antialiased text-text-primary bg-background font-sans;
+    background-image:
+      radial-gradient(circle at 30% 20%, rgba(59, 130, 246, 0.08), transparent 60%),
+      radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.05), transparent 50%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+
+  /* Clean Card — the primary card style */
+  .clean-card {
+    @apply bg-white border border-border rounded-2xl shadow-card transition-all duration-300;
+  }
+
+  .clean-card:hover {
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+    transform: translateY(-3px);
+    border-color: #93C5FD;
+  }
+
+  /* Glass — lighter version for header areas */
+  .glass {
+    @apply bg-white/90 backdrop-blur-xl border border-border shadow-soft;
+  }
+
+  /* Glass Card — soft hover card */
+  .glass-card {
+    @apply bg-white border border-border rounded-2xl shadow-card transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+    transform: translateY(-3px);
+    border-color: #93C5FD;
+  }
+
+  /* Premium folder style */
+  .premium-folder {
+    @apply relative overflow-hidden bg-white border border-border rounded-2xl shadow-card transition-all duration-300;
+  }
+
+  .premium-folder:hover {
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+    border-color: #93C5FD;
+  }
+
+  /* Text gradients */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-500 to-primary-700 font-bold;
+  }
+
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-400 to-primary-600 font-bold;
+  }
+
+  /* Section backgrounds */
+  .section-alt {
+    background-color: #F1F5FF;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Smooth entrance animations */
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Stagger children utility */
+.stagger-children>* {
+  animation: fade-in-up 0.35s ease-in-out forwards;
+  opacity: 0;
+}
+
+.stagger-children>*:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.stagger-children>*:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.stagger-children>*:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.stagger-children>*:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.stagger-children>*:nth-child(5) {
+  animation-delay: 0.4s;
+}
+
+.stagger-children>*:nth-child(6) {
+  animation-delay: 0.5s;
+}
+
+/* Custom Range Slider Styling */
+.slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  background: #E2E8F0;
+  border-radius: 5px;
+  outline: none;
+  transition: opacity 0.2s;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: #4F46E5;
+  cursor: pointer;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: #4F46E5;
+  cursor: pointer;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}

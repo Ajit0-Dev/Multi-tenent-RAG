@@ -1,0 +1,4 @@
+// geminiService.js content strategy:
+// Wrapper around browser-based Gemini API or backend proxy.
+// ragService.js content strategy:
+// Integration with the backend API and local storage for session management.

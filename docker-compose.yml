@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: ragai_db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-DocuAi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+      POSTGRES_DB: ${POSTGRES_DB:-DocuAi_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - ragnet
+
+networks:
+  ragnet:
+    driver: bridge
+
+volumes:
+  postgres_data:
